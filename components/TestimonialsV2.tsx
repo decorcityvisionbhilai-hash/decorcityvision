@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Star, MessageCircle } from "lucide-react";
 import { testimonials as staticTestimonials, contact as staticContact } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 type Testimonial = { name: string; quote: string };
 
@@ -69,13 +70,16 @@ function TestimonialsColumn({
 }
 
 export default function TestimonialsV2({
+  lang,
   items,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `testimonial` documents — falls back to the static list when empty/unset. */
   items?: Testimonial[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].testimonials;
   const resolvedTestimonials = items && items.length > 0 ? items : staticTestimonials;
   const columns = [
     resolvedTestimonials.slice(0, 2),
@@ -87,11 +91,9 @@ export default function TestimonialsV2({
     <section className="bg-cream py-16 md:py-24">
       <div className="mx-auto max-w-5xl px-5">
         <div className="mb-12 text-center">
-          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">
-            Log Kya Kehte Hain
-          </p>
+          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
           <h2 className="font-display text-3xl md:text-5xl">
-            Real Log, <span className="italic text-clayText">Real Reviews.</span>
+            {t.lead} <span className="italic text-clayText">{t.accent}</span>
           </h2>
         </div>
 
@@ -112,7 +114,7 @@ export default function TestimonialsV2({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Hume Bhi Mauka Dein
+            <MessageCircle size={17} /> {t.cta}
           </a>
         </div>
       </div>

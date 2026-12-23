@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { contact as staticContact, team as staticTeam, type TeamMember } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 function PhotoCard({
   member,
@@ -131,26 +132,26 @@ function TeamShowcase({ members }: { members: TeamMember[] }) {
 }
 
 export default function Team({
+  lang,
   members,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `teamMember` documents — falls back to the static roster when empty/unset. */
   members?: TeamMember[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].team;
   const resolvedMembers = members && members.length > 0 ? members : staticTeam;
 
   return (
     <section className="py-16 md:py-24 bg-sand">
       <div className="mx-auto max-w-6xl px-5 text-center">
-        <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">Hamari Team</p>
+        <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-5xl">
-          Log Jo <span className="italic text-clayText">Kaam Karte Hain.</span>
+          {t.lead} <span className="italic text-clayText">{t.accent}</span>
         </h2>
-        <p className="text-ink/70 mt-4 max-w-lg mx-auto">
-          Design se lekar site tak — har stage par ek dedicated team aapke
-          project ka poora dhyaan rakhti hai.
-        </p>
+        <p className="text-ink/70 mt-4 max-w-lg mx-auto">{t.body}</p>
 
         <div className="mt-14">
           <TeamShowcase members={resolvedMembers} />
@@ -163,7 +164,7 @@ export default function Team({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Hamari Team Se Baat Karein
+            <MessageCircle size={17} /> {t.cta}
           </a>
         </div>
       </div>

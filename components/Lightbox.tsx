@@ -4,20 +4,24 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { GalleryItem } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 export default function Lightbox({
+  lang,
   items,
   index,
   onClose,
   onPrev,
   onNext,
 }: {
+  lang: Lang;
   items: GalleryItem[];
   index: number | null;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
 }) {
+  const t = ui[lang].gallery;
   return (
     <AnimatePresence>
       {index !== null && (
@@ -29,7 +33,7 @@ export default function Lightbox({
         >
           <button
             onClick={onClose}
-            aria-label="Band Karein"
+            aria-label={t.close}
             className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
           >
             <X size={24} />
@@ -37,14 +41,14 @@ export default function Lightbox({
 
           <button
             onClick={onPrev}
-            aria-label="Pichla"
+            aria-label={t.prev}
             className="absolute left-3 md:left-8 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
           >
             <ChevronLeft size={26} />
           </button>
           <button
             onClick={onNext}
-            aria-label="Agla"
+            aria-label={t.next}
             className="absolute right-3 md:right-8 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
           >
             <ChevronRight size={26} />

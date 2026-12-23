@@ -34,14 +34,14 @@ const inter = Inter({
 });
 
 const title =
-  "Decorcity Vision — Interior Designer & Furniture Manufacturer in Bhilai, Durg, Rajnandgaon, Raipur";
+  "Decorcity Vision — Interior Designer & Furniture Manufacturer in Bhilai, Durg, Rajnandgaon, Raipur & Trivandrum";
 const description =
-  "Decorcity Vision — interior designer, furniture manufacturer, modular kitchen dealer, painting studio and Vastu consultant serving Bhilai, Durg, Rajnandgaon and Raipur since 2011. 500+ homes done, 10-year warranty, ISO certified, 24x7 phone consultation.";
+  "Decorcity Vision — interior designer, furniture manufacturer, modular kitchen dealer, painting studio and Vastu consultant serving Bhilai, Durg, Rajnandgaon, Raipur and Trivandrum, Kerala. 500+ homes done, 10-year warranty, ISO certified, 24x7 phone consultation.";
 
 // Async so the keywords list can come from Sanity's siteSettings.seo.keywords
 // when it's been filled in there — falls back to the static list otherwise.
 export async function generateMetadata(): Promise<Metadata> {
-  const content = await getContent();
+  const content = await getContent("en");
 
   return {
     metadataBase: new URL(siteUrl),
@@ -87,7 +87,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const content = await getContent();
+  const content = await getContent("en");
 
   return (
     <html lang="en" className={`${playfairDisplay.variable} ${inter.variable}`}>

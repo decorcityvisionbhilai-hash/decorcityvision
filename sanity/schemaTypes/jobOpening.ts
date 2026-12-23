@@ -34,10 +34,24 @@ export default defineType({
     }),
     defineField({ name: "description", type: "text", rows: 3 }),
     defineField({
+      name: "descriptionEn",
+      title: "Description (English)",
+      type: "text",
+      rows: 3,
+      description: "Shown on the English site. If left blank, the text above is used.",
+    }),
+    defineField({
       name: "requirements",
       title: "Requirements / what we're looking for",
       type: "array",
       of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "requirementsEn",
+      title: "Requirements (English)",
+      type: "array",
+      of: [{ type: "string" }],
+      description: "Shown on the English site. If left blank, the text above is used.",
     }),
     defineField({
       name: "active",

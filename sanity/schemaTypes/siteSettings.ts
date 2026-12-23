@@ -44,6 +44,12 @@ export default defineType({
       type: "object",
       fields: [
         defineField({ name: "days", type: "string", initialValue: "Roz Khula" }),
+        defineField({
+          name: "daysEn",
+          title: "Days (English)",
+          type: "string",
+          description: "Shown on the English site. If left blank, the text above is used.",
+        }),
         defineField({ name: "open", type: "string", initialValue: "09:00 AM" }),
         defineField({ name: "close", type: "string", initialValue: "08:30 PM" }),
       ],
@@ -53,6 +59,12 @@ export default defineType({
       title: "Phone/WhatsApp consultation availability",
       type: "string",
       initialValue: "24x7 Phone & WhatsApp Consultation",
+    }),
+    defineField({
+      name: "callAvailabilityEn",
+      title: "Call Availability (English)",
+      type: "string",
+      description: "Shown on the English site. If left blank, the text above is used.",
     }),
     defineField({
       name: "serviceAreas",

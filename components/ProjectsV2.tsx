@@ -5,17 +5,21 @@ import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Palmtree } from "lucide-react";
 import { projectsV2 as staticProjects, FEATURED_PROJECTS_COUNT, contact as staticContact, type ProjectV2 } from "@/lib/data";
 import ProjectCarousel from "./ProjectCarousel";
+import { localePath, ui, type Lang } from "@/lib/i18n";
 
 export default function ProjectsV2({
+  lang,
   variant = "home",
   items,
   whatsapp,
 }: {
+  lang: Lang;
   variant?: "home" | "full";
   /** From Sanity's `project` documents — falls back to the static list when empty/unset. */
   items?: ProjectV2[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].projects;
   const resolvedProjects = items && items.length > 0 ? items : staticProjects;
   // Homepage teaser: projects flagged "Show in homepage teaser" in Studio win;
   // if none are flagged, fall back to the first few.
@@ -35,16 +39,11 @@ export default function ProjectsV2({
       <div className="mx-auto max-w-6xl px-5">
         {variant === "home" && (
           <div className="text-center mb-12">
-            <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">
-              Hamare Projects
-            </p>
+            <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
             <h2 className="font-display text-3xl md:text-5xl">
-              Har Project Ki, <span className="italic text-clayText">Poori Kahani.</span>
+              {t.lead} <span className="italic text-clayText">{t.accent}</span>
             </h2>
-            <p className="text-ink/70 mt-4 max-w-lg mx-auto">
-              Photos ghumaake dekhein aur jaanein kaunsa kaam kiya gaya —
-              interior, plumbing, lighting ya renovation. Bhilai se Kerala tak.
-            </p>
+            <p className="text-ink/70 mt-4 max-w-lg mx-auto">{t.body}</p>
           </div>
         )}
 
@@ -60,7 +59,7 @@ export default function ProjectsV2({
                 transition={{ delay: (i % 2) * 0.1 }}
                 className="rounded-3xl overflow-hidden border border-ink/5 bg-white shadow-sm"
               >
-                <ProjectCarousel images={project.images} alt={project.title || "Project photo"} />
+                <ProjectCarousel lang={lang} images={project.images} alt={project.title || t.photoAlt} />
 
                 <div className="p-6">
                   {project.title && (
@@ -98,10 +97,10 @@ export default function ProjectsV2({
         {variant === "home" && (
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
-              href="/portfolio"
+              href={localePath("/portfolio", lang)}
               className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-cream transition-colors hover:bg-ink/85"
             >
-              Sabhi Projects Dekhein <ArrowRight size={15} />
+              {t.all} <ArrowRight size={15} />
             </Link>
             <a
               href={whatsapp ?? staticContact.whatsapp}
@@ -109,7 +108,7 @@ export default function ProjectsV2({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-medium text-ink transition hover:brightness-95"
             >
-              <MessageCircle size={15} /> WhatsApp Karein
+              <MessageCircle size={15} /> {ui[lang].common.whatsapp}
             </a>
           </div>
         )}

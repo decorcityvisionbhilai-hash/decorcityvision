@@ -3,14 +3,18 @@
 import { motion } from "framer-motion";
 import { MessageCircle, Phone, Images } from "lucide-react";
 import { contact as staticContact } from "@/lib/data";
+import { localePath, ui, type Lang } from "@/lib/i18n";
 
 export default function StickyCTA({
+  lang,
   whatsapp,
   phone,
 }: {
+  lang: Lang;
   whatsapp?: string;
   phone?: string;
 }) {
+  const t = ui[lang].sticky;
   const resolvedWhatsapp = whatsapp ?? staticContact.whatsapp;
   const resolvedPhone = phone ?? staticContact.phones[0];
 
@@ -25,7 +29,7 @@ export default function StickyCTA({
         animate={{ scale: 1 }}
         transition={{ delay: 1, type: "spring" }}
         className="fixed bottom-24 md:bottom-8 right-5 z-50 w-16 h-16 rounded-full bg-[#25D366] shadow-2xl shadow-black/30 flex items-center justify-center text-ink"
-        aria-label="WhatsApp Karein"
+        aria-label={t.whatsappAria}
       >
         <motion.span
           animate={{ scale: [1, 1.08, 1] }}
@@ -43,14 +47,14 @@ export default function StickyCTA({
           className="flex-1 flex flex-col items-center justify-center gap-1 py-3 text-white/90"
         >
           <Phone size={20} />
-          <span className="text-[11px]">Call Karein</span>
+          <span className="text-[11px]">{t.call}</span>
         </a>
         <a
-          href="/#gallery"
+          href={localePath("/#gallery", lang)}
           className="flex-1 flex flex-col items-center justify-center gap-1 py-3 text-white/90 border-x border-white/10"
         >
           <Images size={20} />
-          <span className="text-[11px]">Kaam Dekhein</span>
+          <span className="text-[11px]">{t.work}</span>
         </a>
         <a
           href={resolvedWhatsapp}

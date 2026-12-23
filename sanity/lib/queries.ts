@@ -34,6 +34,7 @@ export async function getSiteSettings() {
     "whatsapp": whatsappLink,
     hours,
     callAvailability,
+    callAvailabilityEn,
     serviceAreas,
     youtubeChannelUrl,
     socialLinks,
@@ -68,21 +69,31 @@ export async function getHero() {
     badgeText,
     subtitle,
     galleryCtaLabel,
-    whatsappCtaLabel
+    whatsappCtaLabel,
+    eyebrowEn,
+    titleLeadEn,
+    titleAccentEn,
+    scrollHintEn,
+    badgeTextEn,
+    subtitleEn,
+    galleryCtaLabelEn,
+    whatsappCtaLabelEn
   }`);
 }
 
 export async function getProcessSteps() {
-  return fetchLive(`*[_type == "processStep"] | order(order asc){ number, title, description }`);
+  return fetchLive(`*[_type == "processStep"] | order(order asc){
+    number, title, description, titleEn, descriptionEn
+  }`);
 }
 
 export async function getTrustPoints() {
-  return fetchLive(`*[_type == "trustPoint"] | order(order asc){ icon, label }`);
+  return fetchLive(`*[_type == "trustPoint"] | order(order asc){ icon, label, labelEn }`);
 }
 
 export async function getServices() {
   return fetchLive(`*[_type == "service"] | order(order asc){
-    icon, title, titleHi, description, swatch
+    icon, title, titleHi, description, descriptionEn, swatch
   }`);
 }
 
@@ -94,7 +105,7 @@ export async function getServiceCatalog() {
 
 export async function getDifferentiators() {
   return fetchLive(`*[_type == "differentiator"] | order(order asc){
-    icon, title, description
+    icon, title, description, titleEn, descriptionEn
   }`);
 }
 
@@ -127,7 +138,7 @@ export async function getFeaturedProjects() {
 }
 
 export async function getFaqs() {
-  return fetchLive(`*[_type == "faq"] | order(order asc){ q, a }`);
+  return fetchLive(`*[_type == "faq"] | order(order asc){ q, a, qEn, aEn }`);
 }
 
 export async function getLocations() {
@@ -144,6 +155,7 @@ export async function getYoutubeVideos() {
 
 export async function getJobOpenings() {
   return fetchLive(`*[_type == "jobOpening" && active != false] | order(order asc){
-    title, department, location, type, description, requirements
+    title, department, location, type, description, requirements,
+    descriptionEn, requirementsEn
   }`);
 }

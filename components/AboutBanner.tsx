@@ -17,6 +17,8 @@ import {
   PhoneCall,
 } from "lucide-react";
 import { trustPoints as staticTrustPoints, contact as staticContact } from "@/lib/data";
+import { keralaStudio } from "@/lib/cities";
+import { ui, type Lang } from "@/lib/i18n";
 
 const trustIcons: Record<string, typeof Home> = {
   home: Home,
@@ -32,13 +34,16 @@ const trustIcons: Record<string, typeof Home> = {
 type TrustPoint = { icon: string; label: string };
 
 export default function AboutBanner({
+  lang,
   trustPoints,
   contact,
 }: {
+  lang: Lang;
   /** From Sanity's `trustPoint` documents — falls back to the static list when empty/unset. */
   trustPoints?: TrustPoint[] | null;
   contact?: Partial<typeof staticContact> | null;
 }) {
+  const t = ui[lang].banner;
   const resolvedTrustPoints = trustPoints && trustPoints.length > 0 ? trustPoints : staticTrustPoints;
   const resolvedContact = { ...staticContact, ...contact };
   const sectionRef = useRef<HTMLElement>(null);
@@ -67,7 +72,7 @@ export default function AboutBanner({
           viewport={{ once: true }}
           className="font-display text-white text-3xl md:text-5xl leading-tight"
         >
-          2011 Se Bhilai, Durg, Rajnandgaon Aur Raipur Mein, <span className="italic text-gold">Bharose Ke Saath.</span>
+          {t.lead} <span className="italic text-gold">{t.accent}</span>
         </motion.h2>
 
         <motion.p
@@ -76,10 +81,7 @@ export default function AboutBanner({
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
           className="mt-5 text-cream/70 text-sm md:text-base max-w-xl mx-auto"
-        >
-          Hamari team khud site pe involved rehti hai — cooperative staff,
-          custom design, aur transparency har stage par.
-        </motion.p>
+        >{t.body}</motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -122,6 +124,11 @@ export default function AboutBanner({
             <MapPin size={15} className="text-gold shrink-0" />
             {resolvedContact.address}
           </span>
+          <span className="hidden sm:inline text-cream/30">|</span>
+          <span className="flex items-center gap-2 text-center">
+            <MapPin size={15} className="text-gold shrink-0" />
+            {keralaStudio.address}
+          </span>
         </motion.div>
 
         <motion.div
@@ -137,7 +144,7 @@ export default function AboutBanner({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> WhatsApp Karein
+            <MessageCircle size={17} /> {ui[lang].common.whatsapp}
           </a>
         </motion.div>
       </div>

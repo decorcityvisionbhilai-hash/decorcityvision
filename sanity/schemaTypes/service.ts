@@ -29,6 +29,13 @@ export default defineType({
     defineField({ name: "titleHi", title: "Title (Hindi)", type: "string" }),
     defineField({ name: "description", type: "text", rows: 2 }),
     defineField({
+      name: "descriptionEn",
+      title: "Description (English)",
+      type: "text",
+      rows: 2,
+      description: "Shown on the English site. If left blank, the text above is used.",
+    }),
+    defineField({
       name: "swatch",
       type: "string",
       options: { list: ["clay", "gold", "moss"] },

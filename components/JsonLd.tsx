@@ -1,3 +1,4 @@
+import { keralaStudio } from "@/lib/cities";
 import {
   contact as staticContact,
   serviceAreas as staticServiceAreas,
@@ -24,7 +25,6 @@ export default function JsonLd({
   const resolvedChannelUrl = youtubeChannelUrl ?? staticChannelUrl;
 
   const business = {
-    "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "@id": `${siteUrl}/#business`,
     name: "Decorcity Vision",
@@ -34,7 +34,7 @@ export default function JsonLd({
     telephone: resolvedContact.phones[0],
     email: resolvedContact.emails[0],
     description:
-      "Interior designer, furniture manufacturer, painting studio and Vastu consultant serving Bhilai, Durg, Rajnandgaon and Raipur since 2011.",
+      "Interior designer, furniture manufacturer, painting studio and Vastu consultant serving Bhilai, Durg, Rajnandgaon, Raipur and Trivandrum.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Decorcity Vision, Avantibai Chowk, near Ashirwad Tiles Shop, Kripal Nagar, Bhilai",
@@ -49,7 +49,7 @@ export default function JsonLd({
       longitude: resolvedContact.longitude,
     },
     hasMap: resolvedContact.mapEmbedUrl,
-    areaServed: [...resolvedServiceAreas, "Kerala"].map((name) => ({
+    areaServed: Array.from(new Set([...resolvedServiceAreas, "Thiruvananthapuram"])).map((name) => ({
       "@type": "City",
       name,
     })),
@@ -73,11 +73,46 @@ export default function JsonLd({
     keywords: resolvedKeywords.join(", "),
   };
 
+  const keralaBusiness = {
+    "@type": "HomeAndConstructionBusiness",
+    "@id": `${siteUrl}/#kerala-studio`,
+    name: "Decorcity Vision",
+    parentOrganization: { "@id": business["@id"] },
+    image: business.image,
+    logo: business.logo,
+    url: `${siteUrl}/interior-designer/trivandrum`,
+    telephone: business.telephone,
+    email: business.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Vellaikadavu",
+      addressLocality: "Thiruvananthapuram",
+      addressRegion: "Kerala",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: keralaStudio.latitude,
+      longitude: keralaStudio.longitude,
+    },
+    hasMap: keralaStudio.mapUrl,
+    areaServed: [
+      { "@type": "City", name: "Thiruvananthapuram" },
+      { "@type": "State", name: "Kerala" },
+    ],
+    openingHoursSpecification: business.openingHoursSpecification,
+  };
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [business, keralaBusiness],
+  };
+
   return (
     <script
       type="application/ld+json"
       // Content is fully static/server-authored — no user input reaches this JSON.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
     />
   );
 }

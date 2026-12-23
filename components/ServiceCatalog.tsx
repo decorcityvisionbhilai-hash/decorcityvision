@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { serviceCatalog as staticCatalog, contact as staticContact } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 const swatchClasses: Record<string, string> = {
   clay: "bg-clay",
@@ -19,13 +20,16 @@ const dotClasses: Record<string, string> = {
 type ServiceCategory = { category: string; swatch: string; items: readonly string[] };
 
 export default function ServiceCatalog({
+  lang,
   catalog,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `serviceCategory` documents — falls back to the static catalog when empty/unset. */
   catalog?: ServiceCategory[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].servicesPage;
   const resolvedCatalog = catalog && catalog.length > 0 ? catalog : staticCatalog;
 
   return (
@@ -69,7 +73,7 @@ export default function ServiceCatalog({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Apni Zaroorat Batayein
+            <MessageCircle size={17} /> {t.cta}
           </a>
         </div>
       </div>

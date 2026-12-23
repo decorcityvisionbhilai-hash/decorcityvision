@@ -4,15 +4,19 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { ExternalLink, Play, Youtube } from "lucide-react";
 import { youtubeVideos as staticVideos, youtubeChannelUrl as staticChannelUrl, type YoutubeVideo } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 export default function YouTubeTeaser({
+  lang,
   videos,
   channelUrl,
 }: {
+  lang: Lang;
   /** From Sanity's `youtubeVideo` documents — falls back to the static list when empty/unset. */
   videos?: YoutubeVideo[] | null;
   channelUrl?: string;
 }) {
+  const t = ui[lang].youtube;
   const resolvedVideos = videos && videos.length > 0 ? videos : staticVideos;
   const resolvedChannelUrl = channelUrl ?? staticChannelUrl;
 
@@ -20,15 +24,11 @@ export default function YouTubeTeaser({
     <section className="bg-sand py-16 md:py-24">
       <div className="mx-auto max-w-5xl px-5">
         <div className="mb-12 text-center">
-          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">
-            Kaam Ki Video
-          </p>
+          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
           <h2 className="font-display text-3xl md:text-5xl">
-            Site Visits, <span className="italic text-clayText">Dekhiye Live.</span>
+            {t.lead} <span className="italic text-clayText">{t.accent}</span>
           </h2>
-          <p className="text-ink/70 mt-4 max-w-lg mx-auto">
-            Site pe kaam kaisa hota hai — khud dekhiye, humare YouTube channel par.
-          </p>
+          <p className="text-ink/70 mt-4 max-w-lg mx-auto">{t.body}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -68,7 +68,7 @@ export default function YouTubeTeaser({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:bg-ink/85"
           >
-            <Youtube size={17} /> YouTube Par Dekhein <ExternalLink size={14} />
+            <Youtube size={17} /> {t.cta} <ExternalLink size={14} />
           </a>
         </div>
       </div>

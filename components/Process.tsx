@@ -3,25 +3,27 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { contact as staticContact, processSteps as staticSteps, type ProcessStep } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 export default function Process({
+  lang,
   steps,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `processStep` documents — falls back to the static list when empty/unset. */
   steps?: ProcessStep[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].process;
   const resolvedSteps = steps && steps.length > 0 ? steps : staticSteps;
 
   return (
     <section className="py-16 md:py-24 bg-cream">
       <div className="mx-auto max-w-6xl px-5 text-center">
-        <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">
-          Kaise Kaam Karte Hain
-        </p>
+        <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-5xl">
-          Humara <span className="italic text-clayText">Process.</span>
+          {t.lead} <span className="italic text-clayText">{t.accent}</span>
         </h2>
 
         <div className="relative mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -51,7 +53,7 @@ export default function Process({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Apna Project Shuru Karein
+            <MessageCircle size={17} /> {t.cta}
           </a>
         </div>
       </div>

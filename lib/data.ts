@@ -46,11 +46,11 @@ export const heroContent = {
   media: null as string | null,
   mediaPoster: null as string | null,
   mediaImage: "/hero/hero-bedroom.jpg",
-  eyebrow: "Decorcity Vision · Bhilai, Durg, Rajnandgaon & Raipur",
+  eyebrow: "Decorcity Vision · Bhilai, Durg, Rajnandgaon, Raipur & Trivandrum",
   titleLead: "Ghar Ho To",
   titleAccent: "Aisa.",
   scrollHint: "Scroll Karke Kaam Dekhein",
-  badgeText: "Ab Kerala Mein Bhi Available",
+  badgeText: "Ab Trivandrum, Kerala Mein Bhi Open",
   subtitle:
     "Bhilai, Durg, Rajnandgaon aur Raipur mein 500+ ghar aur office — khud aankhon se dekhiye.",
   galleryCtaLabel: "Hamara Kaam Dekhein",
@@ -59,9 +59,11 @@ export const heroContent = {
 
 // Cities actively served beyond the Bhilai studio — surfaced in hero/about/footer
 // copy and in the LocalBusiness structured data's areaServed list.
-export const serviceAreas = ["Bhilai", "Durg", "Rajnandgaon", "Raipur"];
+export const serviceAreas = ["Bhilai", "Durg", "Rajnandgaon", "Raipur", "Thiruvananthapuram"];
 
-export const siteUrl = "https://decorcityvision.in";
+// Must be the www host: the bare domain 308-redirects to it, and canonical,
+// hreflang and sitemap URLs should never point at a redirect.
+export const siteUrl = "https://www.decorcityvision.in";
 
 // Business-category keywords (from the client's Google Business Profile
 // categories) plus natural city/service-modifier expansions — used in page
@@ -89,7 +91,6 @@ export const seoKeywords = [
   "House painting Durg Rajnandgaon Raipur",
   "Vastu consultant",
   "Vastu consultant Bhilai",
-  "Home health care service",
   "False ceiling contractor Bhilai",
   "POP and gypsum ceiling work",
   "Civil work contractor Chhattisgarh",
@@ -101,6 +102,33 @@ export const seoKeywords = [
   "Wardrobe and wall paneling work",
   "Railing and window work Bhilai",
   "Interior designer Kerala",
+
+  // Trivandrum — city-specific coverage
+  "Interior designer Trivandrum",
+  "Interior designers in Thiruvananthapuram",
+  "Best interior designer in Trivandrum",
+  "Home interior design Trivandrum",
+  "Modular kitchen Trivandrum",
+  "Villa interior design Trivandrum",
+  "Kerala home interior design",
+  "Interior designer Vattiyoorkavu",
+  "Interior designer Vellaikadavu",
+
+  // Current themes (reviewed Dec 2026): home size, cost and style
+  "2BHK interior design",
+  "3BHK interior design",
+  "Home interior design cost",
+  "Modular kitchen price per sq ft",
+  "L shaped modular kitchen",
+  "Sliding wardrobe design",
+  "Fluted panel TV unit",
+  "Pooja room design",
+  "Modern minimalist interior design",
+  "Earthy warm interior design",
+  "Space saving furniture design",
+  "Turnkey interior contractor",
+
+  // Business landmarks and the other cities
   "Ashirwad Tiles Shop Bhilai",
   "Avantibai Chowk Kripal Nagar Bhilai",
   "Decorcity Vision Bhilai Chhattisgarh 490023",
@@ -637,7 +665,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Kya aap Bhilai ke bahar bhi kaam karte hain?",
-    a: "Abhi hum Bhilai, Chhattisgarh mein based hain aur Kerala mein bhi projects kar chuke hain. Kerala mein hamara poora studio jald hi shuru ho raha hai.",
+    a: "Haan. Bhilai studio se hum Durg, Rajnandgaon aur Raipur mein kaam karte hain, aur ab Vellaikadavu, Trivandrum (Kerala) mein bhi hamara studio open hai.",
   },
   {
     q: "Interior design ke alawa aur konsi services milti hain?",

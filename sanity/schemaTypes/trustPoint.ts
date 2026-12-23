@@ -27,6 +27,12 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({ name: "label", type: "string", validation: (Rule) => Rule.required() }),
+    defineField({
+      name: "labelEn",
+      title: "Label (English)",
+      type: "string",
+      description: "Shown on the English site. If left blank, the text above is used.",
+    }),
     defineField({ name: "order", type: "number", initialValue: 0 }),
   ],
   orderings: [

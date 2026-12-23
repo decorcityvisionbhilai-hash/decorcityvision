@@ -1,6 +1,8 @@
 import { cache } from "react";
 import * as queries from "@/sanity/lib/queries";
 import * as staticData from "@/lib/data";
+import { toEnglish } from "@/lib/contentEnglish";
+import type { Lang } from "@/lib/i18n";
 
 // The single place the rest of the app asks for content. Every field is
 // resolved here: try Sanity, fall back to lib/data.ts's static content on any
@@ -55,7 +57,26 @@ function pickList<T>(list: unknown, fallback: T[]): T[] {
   return value && value.length > 0 ? value : fallback;
 }
 
-export const getContent = cache(async function getContent() {
+// CMS text written before the Kerala studio opened (December 2026). Sanity wins
+// over lib/data.ts, so without this the site would still say "opening soon".
+// Once these are corrected in Studio, the entries no longer match anything and
+// this can be deleted.
+const OUTDATED_CMS_TEXT: Record<string, string> = {
+  "Decorcity Vision · Bhilai, Durg, Rajnandgaon & Raipur":
+    "Decorcity Vision · Bhilai, Durg, Rajnandgaon, Raipur & Trivandrum",
+  "Ab Kerala Mein Bhi Available": "Ab Trivandrum, Kerala Mein Bhi Open",
+  "Abhi hum Bhilai, Chhattisgarh mein based hain aur Kerala mein bhi projects kar chuke hain. Kerala mein hamara poora studio jald hi shuru ho raha hai.":
+    "Haan. Bhilai studio se hum Durg, Rajnandgaon aur Raipur mein kaam karte hain, aur ab Vellaikadavu, Trivandrum (Kerala) mein bhi hamara studio open hai.",
+};
+
+function replaceOutdated<T>(value: T): T {
+  if (typeof value === "string") return (OUTDATED_CMS_TEXT[value.trim()] ?? value) as T;
+  if (Array.isArray(value)) return value.map(replaceOutdated) as T;
+  if (!isPlainObject(value)) return value;
+  return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, replaceOutdated(v)])) as T;
+}
+
+const getSourceContent = cache(async function getSourceContent() {
   const [
     siteSettings,
     hero,
@@ -109,7 +130,7 @@ export const getContent = cache(async function getContent() {
 
   const heroContent = mergeDefined(staticData.heroContent, hero);
 
-  return {
+  return replaceOutdated({
     contact,
     serviceAreas,
     youtubeChannelUrl,
@@ -131,7 +152,14 @@ export const getContent = cache(async function getContent() {
     faqs: pickList(faqs, staticData.faqs),
     youtubeVideos: pickList(youtubeVideos, staticData.youtubeVideos),
     jobOpenings: pickList(jobOpenings, staticData.jobOpenings),
-  };
+  });
+});
+
+// Sanity's base fields hold the Hinglish text; English is resolved on top of
+// them (see lib/contentEnglish.ts).
+export const getContent = cache(async function getContent(lang: Lang) {
+  const content = await getSourceContent();
+  return lang === "en" ? toEnglish(content) : content;
 });
 
 export type Content = Awaited<ReturnType<typeof getContent>>;

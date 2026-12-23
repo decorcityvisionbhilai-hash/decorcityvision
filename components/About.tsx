@@ -4,17 +4,21 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight, MessageCircle, ShieldCheck, PhoneCall } from "lucide-react";
 import { contact as staticContact, type GalleryItem } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 export default function About({
+  lang,
   image,
   whatsapp,
   callAvailability,
 }: {
+  lang: Lang;
   /** From Sanity's `galleryImage` documents (4th item) — falls back to the static gallery. */
   image?: GalleryItem | null;
   whatsapp?: string;
   callAvailability?: string;
 }) {
+  const t = ui[lang].about;
   return (
     <section id="about-us" className="bg-cream py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2 md:gap-16">
@@ -24,23 +28,15 @@ export default function About({
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">
-            Hamare Baare Mein
-          </p>
+          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
           <h2 className="font-display text-3xl md:text-5xl leading-tight">
-            2011 Se, <span className="italic text-clayText">Ek Hi Mission.</span>
+            {t.lead} <span className="italic text-clayText">{t.accent}</span>
           </h2>
-          <p className="mt-5 text-sm md:text-base text-ink/70 leading-relaxed">
-            2011 se Decorcity Vision, Bhilai, Durg, Rajnandgaon aur Raipur ke
-            ghar aur offices ko smart aur khoobsurat spaces mein badal raha hai. Hamari
-            team har project mein khud site pe involved rehti hai — pehle 3D
-            design se lekar final handover tak — taaki aapki vision aur
-            finished room ke beech kuch miss na ho.
-          </p>
+          <p className="mt-5 text-sm md:text-base text-ink/70 leading-relaxed">{t.body}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-clay/10 px-4 py-2 text-xs font-medium text-clayText">
-              <ShieldCheck size={14} /> 10-Year Warranty
+              <ShieldCheck size={14} /> {t.warranty}
             </span>
             <div className="flex items-center gap-3">
               <Image
@@ -65,7 +61,7 @@ export default function About({
               href="#projects"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-sm font-medium transition-colors hover:border-ink/40"
             >
-              Hamara Kaam Dekhein <ArrowRight size={15} />
+              {t.cta} <ArrowRight size={15} />
             </a>
             <a
               href={whatsapp ?? staticContact.whatsapp}
@@ -73,12 +69,12 @@ export default function About({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
             >
-              <MessageCircle size={17} /> WhatsApp Karein
+              <MessageCircle size={17} /> {ui[lang].common.whatsapp}
             </a>
           </div>
 
           <p className="mt-5 flex items-center gap-2 text-xs font-medium text-ink/70">
-            <PhoneCall size={13} className="text-clayText shrink-0" /> {callAvailability ?? staticContact.callAvailability} — kabhi bhi call karein
+            <PhoneCall size={13} className="text-clayText shrink-0" /> {callAvailability ?? staticContact.callAvailability} — {t.callAnytime}
           </p>
         </motion.div>
 
@@ -101,9 +97,7 @@ export default function About({
 
           <div className="absolute -bottom-6 -left-6 rounded-2xl bg-white p-6 shadow-lg sm:-left-10">
             <p className="font-display text-3xl text-clayText">15+</p>
-            <p className="text-xs font-medium uppercase tracking-[0.08em] text-ink/70">
-              Years of Experience
-            </p>
+            <p className="text-xs font-medium uppercase tracking-[0.08em] text-ink/70">{t.experience}</p>
           </div>
         </motion.div>
       </div>

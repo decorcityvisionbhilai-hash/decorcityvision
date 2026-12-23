@@ -6,15 +6,19 @@ import {
   developerCreditName as staticCreditName,
   developerCreditUrl as staticCreditUrl,
 } from "@/lib/data";
+import { cities, cityPath, keralaStudio } from "@/lib/cities";
+import { localePath, type Lang } from "@/lib/i18n";
 import SocialLinks from "./SocialLinks";
 
 export default function FooterV2({
+  lang,
   contact,
   youtubeChannelUrl,
   developerCreditPrefix,
   developerCreditName,
   developerCreditUrl,
 }: {
+  lang: Lang;
   /** From Sanity's `siteSettings` singleton — falls back to the static contact info when unset. */
   contact?: Partial<typeof staticContact> | null;
   youtubeChannelUrl?: string | null;
@@ -41,7 +45,7 @@ export default function FooterV2({
             <p className="max-w-sm text-sm leading-relaxed">
               We believe in creating a smart and efficient living environment for you.
               We endeavor to give our clients the satisfaction that they deserve. Proudly
-              serving Bhilai, Durg, Rajnandgaon, Raipur and now Kerala.
+              serving Bhilai, Durg, Rajnandgaon, Raipur and Trivandrum, Kerala.
             </p>
             <p className="mt-6 flex items-center gap-2 text-sm text-cream/70">
               <Clock size={14} className="text-gold shrink-0" />
@@ -80,14 +84,14 @@ export default function FooterV2({
               Our Company
             </p>
             <ul className="space-y-3 text-sm">
-              <li><a href="#about" className="hover:text-cream transition-colors">About Us</a></li>
-              <li><a href="#services" className="hover:text-cream transition-colors">Services</a></li>
-              <li><a href="/services" className="hover:text-cream transition-colors">All Services</a></li>
-              <li><a href="#projects" className="hover:text-cream transition-colors">Projects</a></li>
-              <li><a href="/portfolio" className="hover:text-cream transition-colors">All Projects</a></li>
-              <li><a href="#gallery" className="hover:text-cream transition-colors">Photo Gallery</a></li>
-              <li><a href="/careers" className="hover:text-cream transition-colors">Careers</a></li>
-              <li><a href="#inquiry" className="hover:text-cream transition-colors">Contact Us</a></li>
+              <li><a href={localePath("/#about", lang)} className="hover:text-cream transition-colors">About Us</a></li>
+              <li><a href={localePath("/#services", lang)} className="hover:text-cream transition-colors">Services</a></li>
+              <li><a href={localePath("/services", lang)} className="hover:text-cream transition-colors">All Services</a></li>
+              <li><a href={localePath("/#projects", lang)} className="hover:text-cream transition-colors">Projects</a></li>
+              <li><a href={localePath("/portfolio", lang)} className="hover:text-cream transition-colors">All Projects</a></li>
+              <li><a href={localePath("/#gallery", lang)} className="hover:text-cream transition-colors">Photo Gallery</a></li>
+              <li><a href={localePath("/careers", lang)} className="hover:text-cream transition-colors">Careers</a></li>
+              <li><a href={localePath("/#inquiry", lang)} className="hover:text-cream transition-colors">Contact Us</a></li>
             </ul>
           </div>
 
@@ -116,9 +120,35 @@ export default function FooterV2({
                 <MapPin size={13} className="text-gold shrink-0 mt-0.5" />
                 <span>{resolvedContact.address}</span>
               </li>
+              <li className="flex items-start gap-2">
+                <MapPin size={13} className="text-gold shrink-0 mt-0.5" />
+                <a
+                  href={keralaStudio.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cream transition-colors"
+                >
+                  {keralaStudio.address}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
+
+        <nav
+          aria-label="Cities we serve"
+          className="flex flex-wrap gap-x-6 gap-y-3 border-b border-cream/10 py-6 text-sm"
+        >
+          {cities.map((city) => (
+            <a
+              key={city.slug}
+              href={localePath(cityPath(city.slug), lang)}
+              className="hover:text-cream transition-colors"
+            >
+              Interior Designer in {city.name}
+            </a>
+          ))}
+        </nav>
 
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-cream/50">
           <p>Copyright © {new Date().getFullYear()} Decorcity Vision. All rights reserved.</p>

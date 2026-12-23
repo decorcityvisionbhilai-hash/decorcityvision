@@ -4,24 +4,28 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, MessageCircle } from "lucide-react";
 import { contact as staticContact, faqs as staticFaqs } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 export default function FAQ({
+  lang,
   faqs,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `faq` documents — falls back to the static list when empty/unset. */
   faqs?: { q: string; a: string }[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].faq;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const resolvedFaqs = faqs && faqs.length > 0 ? faqs : staticFaqs;
 
   return (
     <section className="py-16 md:py-24 bg-sand">
       <div className="mx-auto max-w-3xl px-5 text-center">
-        <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">FAQs</p>
+        <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-5xl">
-          Aapke <span className="italic text-clayText">Sawaal.</span>
+          {t.lead} <span className="italic text-clayText">{t.accent}</span>
         </h2>
 
         <div className="mt-10 space-y-3 text-left">
@@ -71,7 +75,7 @@ export default function FAQ({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Aur Sawaal Poochein
+            <MessageCircle size={17} /> {t.cta}
           </a>
         </div>
       </div>

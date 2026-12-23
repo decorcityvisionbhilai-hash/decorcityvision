@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Cuboid, Ruler, Eye, Users, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { differentiators as staticDifferentiators, contact as staticContact } from "@/lib/data";
+import { ui, type Lang } from "@/lib/i18n";
 
 const icons: Record<string, typeof Cuboid> = {
   cuboid: Cuboid,
@@ -16,13 +17,16 @@ const icons: Record<string, typeof Cuboid> = {
 type Differentiator = { icon: string; title: string; description: string };
 
 export default function Differentiators({
+  lang,
   items,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `differentiator` documents — falls back to the static list when empty/unset. */
   items?: Differentiator[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].differentiators;
   const resolvedItems = items && items.length > 0 ? items : staticDifferentiators;
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -52,11 +56,9 @@ export default function Differentiators({
 
       <div className="relative z-10 mx-auto max-w-5xl px-6">
         <div className="max-w-lg">
-          <p className="text-gold/50 text-xs tracking-[0.3em] uppercase mb-3">
-            Log Humein Kyun Chunte Hain
-          </p>
+          <p className="text-gold/50 text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
           <h2 className="font-display text-3xl md:text-5xl leading-tight">
-            Sirf Design Nahi, <span className="italic text-gold">Bharosa.</span>
+            {t.lead} <span className="italic text-gold">{t.accent}</span>
           </h2>
         </div>
 
@@ -99,7 +101,7 @@ export default function Differentiators({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Hamse Baat Karein
+            <MessageCircle size={17} /> {t.cta}
           </a>
         </div>
       </div>

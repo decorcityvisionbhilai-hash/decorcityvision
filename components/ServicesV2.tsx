@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { servicesV2 as staticServices, contact as staticContact } from "@/lib/data";
+import { localePath, ui, type Lang } from "@/lib/i18n";
 
 const icons: Record<string, typeof Sofa> = {
   sofa: Sofa,
@@ -32,28 +33,26 @@ const swatchClasses: Record<string, string> = {
 type Service = { icon: string; title: string; titleHi: string; description: string; swatch: string };
 
 export default function ServicesV2({
+  lang,
   services,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `service` documents — falls back to the static list when empty/unset. */
   services?: Service[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].services;
   const resolvedServices = services && services.length > 0 ? services : staticServices;
   return (
     <section id="services" className="py-16 md:py-24 bg-sand">
       <div className="mx-auto max-w-6xl px-5">
         <div className="text-center mb-12">
-          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">
-            Hamari Services
-          </p>
+          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
           <h2 className="font-display text-3xl md:text-5xl">
-            Sirf Design Nahi, <span className="italic text-clayText">Poora Kaam.</span>
+            {t.lead} <span className="italic text-clayText">{t.accent}</span>
           </h2>
-          <p className="text-ink/70 mt-4 max-w-lg mx-auto">
-            Interior design ke saath plumbing, lighting aur har household kaam —
-            sab ek hi jagah, ek hi team se.
-          </p>
+          <p className="text-ink/70 mt-4 max-w-lg mx-auto">{t.body}</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -86,10 +85,10 @@ export default function ServicesV2({
 
         <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="/services"
+            href={localePath("/services", lang)}
             className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-cream transition-colors hover:bg-ink/85"
           >
-            Poori Service List Dekhein <ArrowRight size={15} />
+            {t.all} <ArrowRight size={15} />
           </Link>
           <a
             href={whatsapp ?? staticContact.whatsapp}
@@ -97,7 +96,7 @@ export default function ServicesV2({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Apni Service Puchein
+            <MessageCircle size={17} /> {t.ask}
           </a>
         </div>
       </div>

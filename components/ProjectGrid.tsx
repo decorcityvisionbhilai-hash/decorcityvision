@@ -6,33 +6,36 @@ import Image from "next/image";
 import { Maximize2, MessageCircle } from "lucide-react";
 import { gallery as staticGallery, contact as staticContact, type GalleryItem } from "@/lib/data";
 import Lightbox from "./Lightbox";
+import { ui, type Lang } from "@/lib/i18n";
 
 export default function ProjectGrid({
+  lang,
   items,
   whatsapp,
 }: {
+  lang: Lang;
   /** From Sanity's `galleryImage` documents — falls back to the static gallery when empty/unset. */
   items?: GalleryItem[] | null;
   whatsapp?: string;
 }) {
+  const t = ui[lang].gallery;
   const resolvedGallery = items && items.length > 0 ? items : staticGallery;
-  const categories = ["All", ...Array.from(new Set(resolvedGallery.map((g) => g.category)))];
+  // null = no filter ("All")
+  const categories: (string | null)[] = [null, ...Array.from(new Set(resolvedGallery.map((g) => g.category)))];
 
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useState<string | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const filtered =
-    active === "All" ? resolvedGallery : resolvedGallery.filter((g) => g.category === active);
+    active === null ? resolvedGallery : resolvedGallery.filter((g) => g.category === active);
 
   return (
     <section id="gallery" className="pt-16 md:pt-24 pb-12 md:pb-16 bg-cream">
       <div className="mx-auto max-w-6xl px-5">
         <div className="text-center mb-10">
-          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">
-            Photo Gallery
-          </p>
+          <p className="text-clayText text-xs tracking-[0.3em] uppercase mb-3">{t.eyebrow}</p>
           <h2 className="font-display text-3xl md:text-5xl">
-            Ek Click Mein <span className="italic text-clayText">Sab Dekhein</span>
+            {t.lead} <span className="italic text-clayText">{t.accent}</span>
           </h2>
         </div>
 
@@ -40,7 +43,7 @@ export default function ProjectGrid({
         <div className="flex flex-wrap justify-center gap-2 mb-10">
           {categories.map((c) => (
             <button
-              key={c}
+              key={c ?? ""}
               onClick={() => setActive(c)}
               className={`px-5 py-3 rounded-full text-sm md:text-base font-medium border-2 transition-colors ${
                 active === c
@@ -48,7 +51,7 @@ export default function ProjectGrid({
                   : "border-ink/15 text-ink/70 hover:border-ink/40 bg-white"
               }`}
             >
-              {c}
+              {c ?? t.all}
             </button>
           ))}
         </div>
@@ -83,9 +86,7 @@ export default function ProjectGrid({
           ))}
         </div>
 
-        <p className="text-center text-ink/70 text-sm mt-8">
-          Photo pe click karein, bada karke dekhein
-        </p>
+        <p className="text-center text-ink/70 text-sm mt-8">{t.hint}</p>
 
         <div className="mt-8 flex justify-center">
           <a
@@ -94,12 +95,13 @@ export default function ProjectGrid({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-ink transition hover:brightness-95"
           >
-            <MessageCircle size={17} /> Aisa Hi Kaam Chahiye
+            <MessageCircle size={17} /> {t.cta}
           </a>
         </div>
       </div>
 
       <Lightbox
+        lang={lang}
         items={filtered}
         index={openIndex}
         onClose={() => setOpenIndex(null)}
