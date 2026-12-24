@@ -65,13 +65,16 @@ export default function Lightbox({
               src={items[index].image}
               alt={items[index].title}
               fill
-              className="object-cover"
+              className="object-contain"
             />
           </motion.div>
 
           <p className="mt-6 text-white text-lg font-display italic">
             {items[index].title}
           </p>
+          {items[index].location && (
+            <p className="text-moss text-sm mt-1">{items[index].location}</p>
+          )}
           <p className="text-white/50 text-sm mt-1">
             {index + 1} / {items.length}
           </p>

@@ -60,7 +60,7 @@ export default async function HomeView({ lang }: { lang: Lang }) {
         </div>
       </ScrollExpandHero>
       <About lang={lang}
-        image={content.gallery[3]}
+        image={content.aboutImage}
         whatsapp={content.contact.whatsapp}
         callAvailability={content.contact.callAvailability}
       />

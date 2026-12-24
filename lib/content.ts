@@ -2,6 +2,7 @@ import { cache } from "react";
 import * as queries from "@/sanity/lib/queries";
 import * as staticData from "@/lib/data";
 import { toEnglish } from "@/lib/contentEnglish";
+import { keralaGallery, keralaProjects } from "@/lib/keralaWork";
 import type { Lang } from "@/lib/i18n";
 
 // The single place the rest of the app asks for content. Every field is
@@ -158,8 +159,16 @@ const getSourceContent = cache(async function getSourceContent() {
 // Sanity's base fields hold the Hinglish text; English is resolved on top of
 // them (see lib/contentEnglish.ts).
 export const getContent = cache(async function getContent(lang: Lang) {
-  const content = await getSourceContent();
-  return lang === "en" ? toEnglish(content) : content;
+  const source = await getSourceContent();
+  const content = lang === "en" ? toEnglish(source) : source;
+  // Kerala studio work leads the gallery and project lists. The About section
+  // keeps its CMS photo (4th gallery item), so it is picked before merging.
+  return {
+    ...content,
+    aboutImage: content.gallery[3],
+    gallery: [...keralaGallery(lang), ...content.gallery],
+    projects: [...keralaProjects(lang), ...content.projects],
+  };
 });
 
 export type Content = Awaited<ReturnType<typeof getContent>>;

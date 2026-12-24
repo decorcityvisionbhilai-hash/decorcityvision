@@ -163,7 +163,15 @@ export default async function CityView({ slug, lang }: { slug: string; lang: Lan
         </div>
       </section>
 
-      <ProjectsV2 lang={lang} items={content.projects} whatsapp={contact.whatsapp} />
+      <ProjectsV2
+        lang={lang}
+        items={[...content.projects].sort(
+          (a, b) =>
+            Number(!!b.location?.includes("Kerala") === isKerala) -
+            Number(!!a.location?.includes("Kerala") === isKerala),
+        )}
+        whatsapp={contact.whatsapp}
+      />
       <FAQ lang={lang} faqs={copy.faqs} whatsapp={contact.whatsapp} />
 
       <FooterV2

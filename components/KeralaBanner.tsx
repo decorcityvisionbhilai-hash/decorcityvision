@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Palmtree, MessageCircle } from "lucide-react";
 import { contact as staticContact } from "@/lib/data";
 import { cityPath } from "@/lib/cities";
+import { keralaGallery, keralaHighlights } from "@/lib/keralaWork";
 import { localePath, ui, type Lang } from "@/lib/i18n";
 
 export default function KeralaBanner({ lang, whatsapp }: { lang: Lang; whatsapp?: string }) {
@@ -14,12 +15,13 @@ export default function KeralaBanner({ lang, whatsapp }: { lang: Lang; whatsapp?
     <section className="relative overflow-hidden bg-moss py-14 md:py-20">
       <div className="absolute inset-0">
         <Image
-          src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=1800&auto=format&fit=crop"
+          src={keralaHighlights[0]}
           alt=""
           fill
+          sizes="100vw"
           className="object-cover opacity-25"
         />
-        <div className="absolute inset-0 bg-moss/80" />
+        <div className="absolute inset-0 bg-moss/85" />
       </div>
 
       <motion.div
@@ -53,6 +55,45 @@ export default function KeralaBanner({ lang, whatsapp }: { lang: Lang; whatsapp?
           </Link>
         </div>
       </motion.div>
+
+      {/* recent Kerala work */}
+      <div className="relative z-10 mx-auto mt-12 max-w-6xl px-5">
+        <p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+          {t.workEyebrow}
+        </p>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {keralaGallery(lang).slice(0, 4).map(({ image: src, title }, i) => (
+            <motion.div
+              key={src}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ delay: i * 0.08 }}
+            >
+              <Link
+                href={localePath("/portfolio", lang) + "#gallery"}
+                className="group relative block aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-cream/20"
+              >
+                <Image
+                  src={src}
+                  alt={title}
+                  fill
+                  sizes="(min-width: 768px) 25vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-6 flex justify-center">
+          <Link
+            href={localePath("/portfolio", lang) + "#gallery"}
+            className="inline-flex items-center gap-2 text-sm font-medium text-cream underline-offset-4 hover:underline"
+          >
+            {t.workAll} <ArrowRight size={15} />
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

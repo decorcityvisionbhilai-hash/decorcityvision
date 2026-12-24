@@ -311,6 +311,8 @@ export type GalleryItem = {
   title: string;
   category: string;
   image: string;
+  /** Set on studio work outside Bhilai (e.g. Kerala) to badge the photo. */
+  location?: string;
 };
 
 export const heroSlides = [
@@ -585,16 +587,6 @@ export const projectsV2: ProjectV2[] = [
     ],
   },
   {
-    title: "Backwater-View Villa Interior",
-    location: "Kochi, Kerala",
-    tags: ["Interior Design", "Modular Kitchen", "Furniture"],
-    images: [
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1200&auto=format&fit=crop",
-    ],
-  },
-  {
     title: "Office Interior Fit-out",
     location: "Avantibai Chowk, Bhilai",
     tags: ["Interior Design", "Electrical & Lighting", "Furniture"],
@@ -624,7 +616,7 @@ export const projectsV2: ProjectV2[] = [
   },
 ];
 
-export const FEATURED_PROJECTS_COUNT = 3;
+export const FEATURED_PROJECTS_COUNT = 4;
 
 export const youtubeChannelUrl = "https://www.youtube.com/@decorcityvision";
 

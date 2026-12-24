@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Maximize2, MessageCircle } from "lucide-react";
+import { Maximize2, MessageCircle, Palmtree } from "lucide-react";
 import { gallery as staticGallery, contact as staticContact, type GalleryItem } from "@/lib/data";
 import Lightbox from "./Lightbox";
 import { ui, type Lang } from "@/lib/i18n";
+
+const KERALA = "__kerala";
 
 export default function ProjectGrid({
   lang,
@@ -20,14 +22,28 @@ export default function ProjectGrid({
 }) {
   const t = ui[lang].gallery;
   const resolvedGallery = items && items.length > 0 ? items : staticGallery;
-  // null = no filter ("All")
-  const categories: (string | null)[] = [null, ...Array.from(new Set(resolvedGallery.map((g) => g.category)))];
+  // null = no filter ("All"); KERALA = photos from the Kerala studio
+  const hasKerala = resolvedGallery.some((g) => g.location);
+  const categories: (string | null)[] = [
+    null,
+    ...(hasKerala ? [KERALA] : []),
+    ...Array.from(new Set(resolvedGallery.map((g) => g.category))),
+  ];
 
   const [active, setActive] = useState<string | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const filtered =
-    active === null ? resolvedGallery : resolvedGallery.filter((g) => g.category === active);
+    active === null
+      ? resolvedGallery
+      : active === KERALA
+        ? resolvedGallery.filter((g) => g.location)
+        : resolvedGallery.filter((g) => g.category === active);
+
+  const select = (c: string | null) => {
+    setActive(c);
+    setOpenIndex(null);
+  };
 
   return (
     <section id="gallery" className="pt-16 md:pt-24 pb-12 md:pb-16 bg-cream">
@@ -44,14 +60,25 @@ export default function ProjectGrid({
           {categories.map((c) => (
             <button
               key={c ?? ""}
-              onClick={() => setActive(c)}
-              className={`px-5 py-3 rounded-full text-sm md:text-base font-medium border-2 transition-colors ${
+              onClick={() => select(c)}
+              aria-pressed={active === c}
+              className={`inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm md:text-base font-medium border-2 transition-colors ${
                 active === c
-                  ? "bg-ink text-cream border-ink"
-                  : "border-ink/15 text-ink/70 hover:border-ink/40 bg-white"
+                  ? c === KERALA
+                    ? "bg-moss text-cream border-moss"
+                    : "bg-ink text-cream border-ink"
+                  : c === KERALA
+                    ? "border-moss/40 text-moss hover:border-moss bg-white"
+                    : "border-ink/15 text-ink/70 hover:border-ink/40 bg-white"
               }`}
             >
-              {c ?? t.all}
+              {c === KERALA ? (
+                <>
+                  <Palmtree size={15} aria-hidden="true" /> {t.kerala}
+                </>
+              ) : (
+                c ?? t.all
+              )}
             </button>
           ))}
         </div>
@@ -79,6 +106,11 @@ export default function ProjectGrid({
                   className="text-white opacity-0 group-hover:opacity-100 transition-opacity"
                 />
               </div>
+              {item.location && (
+                <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-moss/90 px-2.5 py-1 text-[11px] font-semibold text-cream md:text-xs">
+                  <Palmtree size={12} aria-hidden="true" /> Kerala
+                </span>
+              )}
               <span className="absolute bottom-2 left-2 right-2 text-white text-xs md:text-sm bg-black/50 rounded-lg px-2 py-1 backdrop-blur-sm">
                 {item.title}
               </span>

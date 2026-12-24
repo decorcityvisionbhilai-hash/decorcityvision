@@ -93,6 +93,7 @@ const en = {
     lead: "See It All",
     accent: "in One Click",
     all: "All",
+    kerala: "Kerala Work",
     hint: "Click on a photo to view it larger",
     cta: "I Want Work Like This",
     close: "Close",
@@ -115,6 +116,8 @@ const en = {
     body: "The same trust, the same quality — our studio at Vellaikadavu, Trivandrum is now open.",
     cta: "Plan Your Kerala Home",
     more: "See Trivandrum Studio",
+    workEyebrow: "Recently completed in Trivandrum",
+    workAll: "See All Kerala Work",
   },
   testimonials: {
     eyebrow: "What People Say",
@@ -344,6 +347,7 @@ const hi: Dictionary = {
     lead: "Ek Click Mein",
     accent: "Sab Dekhein",
     all: "All",
+    kerala: "Kerala Ka Kaam",
     hint: "Photo pe click karein, bada karke dekhein",
     cta: "Aisa Hi Kaam Chahiye",
     close: "Band Karein",
@@ -366,6 +370,8 @@ const hi: Dictionary = {
     body: "Wahi bharosa, wahi kaam — Vellaikadavu, Trivandrum mein hamara studio ab open hai.",
     cta: "Kerala Mein Kaam Shuru Karein",
     more: "Trivandrum Studio Dekhein",
+    workEyebrow: "Trivandrum Mein Haal Ka Kaam",
+    workAll: "Kerala Ka Saara Kaam Dekhein",
   },
   testimonials: {
     eyebrow: "Log Kya Kehte Hain",
